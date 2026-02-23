@@ -1,0 +1,195 @@
+#include "tau/tau.h"
+#include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
+#include <iostream>
+#include "include/MainMenu.h"
+#include "PowerUp.h"
+#include "Enemy.h"
+#include "Enemy_Mira.h"
+#include "Enemy_Coco.h"
+
+ 
+TAU_MAIN() 
+ 
+TEST(NombreSuite, Personaje1)
+{
+   //  sf::RenderWindow window(sf::VideoMode(800, 600), "Prueba de Personaje");
+
+
+	//Prueba del personaje 
+
+    sf::Sprite Personaje;
+    sf::Texture Personaje_texture;
+    Personaje.setTexture(Personaje_texture);
+    Personaje.setScale(0.7f, 0.7f);
+    Personaje.setPosition(100, 290);
+
+    CHECK(Personaje.getPosition().x == 100, "Falla al iniciar la posición X del personaje");
+    CHECK(Personaje.getPosition().y == 290, "Falla al iniciar la posición Y del personaje");
+    CHECK(Personaje.getScale().x == 0.7f, "Falla al establecer la escala en X");
+    CHECK(Personaje.getScale().y == 0.7f, "Falla al establecer la escala en Y");
+
+   //  Cambio de escala y de Posicion
+
+    Personaje.setScale(1.2f, 1.2f);
+    CHECK(Personaje.getScale().x == 1.2f, "Falla al cambiar la escala en X");
+    CHECK(Personaje.getScale().y == 1.2f, "Falla al cambiar la escala en Y");
+
+    Personaje.setPosition(200, 400);
+    CHECK(Personaje.getPosition().x == 200, "Falla al cambiar la posición X del personaje");
+    CHECK(Personaje.getPosition().y == 400, "Falla al cambiar la posición Y del personaje");
+
+    // Colicion del Ave
+
+    sf::FloatRect bounds = Personaje.getGlobalBounds();
+    CHECK(bounds.width > 0, "Falla: El ancho del sprite es incorrecto");
+    CHECK(bounds.height > 0, "Falla: El alto del sprite es incorrecto");
+
+    // Textura del Personaje
+
+    bool texturaCargada = Personaje_texture.loadFromFile("ruta/a/tu/imagen.png");
+    CHECK(texturaCargada == true, "Error al cargar la textura del personaje");
+
+
+}
+
+
+TEST(NombreSuite, MainMenu)
+{
+    //  sf::RenderWindow window(sf::VideoMode(800, 600), "Prueba de Menu");
+
+
+    MainMenu menu(window);
+    MainMenu menu(window);
+    tituloSprite.setTexture(tituloTexture);
+    tituloSprite.setPosition(150, 100);
+    tituloSprite.setScale(0.7, 0.7);
+
+   
+    CHECK(menu.font.loadFromFile("Besty Beige.ttf"), "Error al cargar la fuente del menú");
+    CHECK(menu.tituloTexture.loadFromFile("titulo.png"), "Error al cargar la imagen del título");
+    CHECK(menu.menuMusic.openFromFile("Title_Theme.ogg"), "Error al cargar la música del menú");
+    CHECK(backgroundTexture.loadFromFile("fondo.png"), "Error al cargar la textura del fondo");
+
+    CHECK(menu.tituloSprite.getPosition().x == 150, "Falla la posición X del título");
+    CHECK(menu.tituloSprite.getPosition().y == 100, "Falla la posición Y del título");
+
+    CHECK(menu.opciones[0].getPosition().y == 400, "Error en la posición de la opción 'JUGAR'");
+    CHECK(menu.opciones[1].getPosition().y == 450, "Error en la posición de la opción 'OPCIONES'");
+    CHECK(menu.opciones[2].getPosition().y == 500, "Error en la posición de la opción 'SALIR'");
+
+    CHECK(menu.opciones[0].getString() == "JUGAR", "El texto de 'JUGAR' no se muestra correctamente");
+    CHECK(menu.opciones[1].getString() == "OPCIONES", "El texto de 'OPCIONES' no se muestra correctamente");
+    CHECK(menu.opciones[2].getString() == "SALIR", "El texto de 'SALIR' no se muestra correctamente");
+    CHECK(menu.opciones[0].getCharacterSize() == 30, "El tamaño de la fuente de 'JUGAR' no es correcto");
+    CHECK(menu.opciones[1].getCharacterSize() == 30, "El tamaño de la fuente de 'OPCIONES' no es correcto");
+    CHECK(menu.opciones[2].getCharacterSize() == 30, "El tamaño de la fuente de 'SALIR' no es correcto");
+
+    menu.opcionSeleccionada = 0;
+    menu.opcionSeleccionada++; 
+    CHECK(menu.opcionSeleccionada == 1, "Falla al bajar la selección en el menú");
+    menu.opcionSeleccionada++; 
+    CHECK(menu.opcionSeleccionada == 2, "Falla al bajar la selección en el menú");
+    menu.opcionSeleccionada--; 
+    CHECK(menu.opcionSeleccionada == 1, "Falla al subir la selección en el menú");
+    menu.opcionSeleccionada--; 
+    CHECK(menu.opcionSeleccionada == 0, "Falla al subir la selección en el menú");
+
+
+
+    menu.opcionSeleccionada = 0;
+    menu.volumenSonido = 50;
+    int volumenInicial = menu.volumenSonido;
+
+
+    menu.volumenSonido += 10;
+    CHECK(menu.volumenSonido == volumenInicial + 10, "Error al aumentar volumen");
+    menu.volumenSonido -= 10;
+    CHECK(menu.volumenSonido == volumenInicial, "Error al disminuir volumen");
+
+    bool sonidoFXInicial = menu.sonidoFX;
+    menu.sonidoFX = !menu.sonidoFX;
+    CHECK(menu.sonidoFX != sonidoFXInicial, "Falla al cambiar la configuración de sonido FX");
+
+    int dificultadInicial = menu.dificultad;
+    menu.dificultad = (menu.dificultad + 1) % 3; // Ciclo entre 0, 1, 2
+    CHECK(menu.dificultad != dificultadInicial, "Falla al cambiar la dificultad");
+
+    // Verificación de las opciones en el submenú
+    CHECK(menu.volumenSonido >= 0 && menu.volumenSonido <= 100, "El volumen no está en el rango esperado");
+
+    menu.volumenSonido==50;
+    
+    CHECK(menu.volumenSonido == 50, "El volumen no está valor 50 indicado");
+    CHECK(menu.dificultad >= 0 && menu.dificultad <= 2, "La dificultad no está en el rango esperado");
+
+    CHECK(menu.menuMusic.getStatus() == sf::Music::Playing, "La música del menú no se está reproduciendo");
+
+    menu.opcionSeleccionada = 0;
+    CHECK(menu.mostrarMenu(window) == true, "Falla al iniciar el juego desde el menú principal");
+
+    // SALIR
+
+    menu.opcionSeleccionada = 2;
+    CHECK(menu.mostrarMenu(window) == false, "Falla al cerrar la ventana desde el menú");
+
+    CHECK(menu.copyrightText.getString() == " @ German Chiozzini", "El texto de copyright no es correcto");
+    CHECK(menu.mostrarOpciones(window) == true, "Falla al mostrar el submenú de opciones");
+    CHECK(menu.volumenSonido <= 100, "El volumen excede el límite máximo");
+    CHECK(menu.volumenSonido >= 0, "El volumen es menor que el mínimo permitido");
+
+    menu.volumenSonido += 10;
+
+
+    CHECK(menu.volumenSonido == volumenInicial + 10, "Error al aumentar el volumen en el submenú");
+    menu.menuMusic.setVolume(menu.volumenSonido);
+    CHECK(menu.menuMusic.getStatus() == sf::Music::Playing, "La música no se reproduce correctamente después de cambiar el volumen");
+}
+
+
+
+
+TEST(NombreSuite, Enemy) //PAJARO ENEMIGO
+{
+	//  sf::RenderWindow window(sf::VideoMode(800, 600), "Prueba de enemigo");
+
+	 Enemy enemy1(window.getSize().x, window.getSize().y);
+
+
+    sf::Vector2f pos = enemy.getSprite().getPosition();
+    float initialPosX = enemy.getSprite().getPosition().x;
+
+    CHECK(enemy.isActiveEnemy() == true);  // Falla: El enemigo no está activo al ser creado
+    CHECK(pos.x >= 0 && pos.x <= window.getSize().x, "Falla: La posición X del enemigo está fuera de los límites);  
+    CHECK(pos.y >= 0 && pos.y <= window.getSize().y, "Falla: La posición Y del enemigo está fuera de los límites); 
+
+  
+    enemy.update();
+    CHECK(enemy.getSprite().getPosition().x < initialPosX, "Falla el movimiento del Enemigo"); 
+
+
+    sf::Sprite player;
+    player.setPosition(300, 290);  // Colocamos al jugador cerca del enemigo
+
+
+    CHECK(enemy.checkCollision(player) == true, "Falla la colision con el Jugador");  
+    CHECK(enemy.isActiveEnemy() == false, "Falla la desactivacion del enemigo");  
+
+    enemy.reset(window.getSize().x, window.getSize().y);
+
+    CHECK(enemy.getSpeed() == 3.5f, "Falla al cargar la Velocidad del enemigo");  
+    enemy.setSpeed(5.0f);
+    CHECK(enemy.getSpeed() == 5.0f, "Falla al modificar la velocidad del enemigo");
+}
+
+
+TEST_CASE("Enemy_Coco Tests") {
+
+		//  sf::RenderWindow window(sf::VideoMode(800, 600), "Prueba de COCO");
+
+Enemy_Coco enemyCoco(window.getSize().x, window.getSize().y);
+
+    sf::Vector2f pos = enemyCoco.getSprite().getPosition();
+    CHECK(pos.x >= 0 && pos.x <= window.getSize().x, "FALLA: La posición X del enemigo está fuera de los límites");
+    CHECK(pos.y >= 0 && pos.y <= window.getSize().y, "FALLA: La posición Y del enemigo está fuera de los límites");
+}
